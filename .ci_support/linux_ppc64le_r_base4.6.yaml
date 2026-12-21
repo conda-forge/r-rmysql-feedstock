@@ -26,3 +26,7 @@ r_base:
 - '4.6'
 target_platform:
 - linux-ppc64le
+zlib:
+- '1'
+zstd:
+- '1.5'
