@@ -14,7 +14,7 @@ source:
 build:
   # Checking windows to see if it passes. Uncomment the line if it fails.
   # skip: true  # [win]
-  number: 1
+  number: 2
   rpaths:
     - lib/R/lib/
     - lib/
@@ -31,17 +31,20 @@ requirements:
     - {{ posix }}autoconf
     - {{ posix }}automake          # [not win]
     - {{ posix }}automake-wrapper  # [win]
-    - {{ posix }}pkg-config
+    - pkgconf                      # [unix]
+    - m2-pkg-config                # [win]
     - {{ posix }}make
     - {{ posix }}coreutils         # [win]
     - {{ posix }}zip               # [win]
   host:
     - r-base
-    - mysql-connector-c
+    - mysql-devel                  # [unix]
+    # mysql_config --libs adds -lz and -lzstd
+    - zlib                         # [unix]
+    - zstd                         # [unix]
     - r-dbi >=0.4
   run:
     - r-base
-    - mysql-connector-c
     - r-dbi >=0.4
 
 test:
