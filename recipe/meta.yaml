@@ -39,6 +39,9 @@ requirements:
   host:
     - r-base
     - mysql-devel                  # [unix]
+    # mysql_config --libs adds -lz and -lzstd
+    - zlib                         # [unix]
+    - zstd                         # [unix]
     - r-dbi >=0.4
   run:
     - r-base
